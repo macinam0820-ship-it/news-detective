@@ -85,6 +85,7 @@ button {
 
 </div>
 
+
 <script>
 function start() {
   const number = document
@@ -108,7 +109,7 @@ function start() {
     return;
   }
 
-  window.location.assign(url);
+  window.location.href = url;
 }
 
 document.getElementById("studentNumber")
@@ -116,6 +117,7 @@ document.getElementById("studentNumber")
     if (event.key === "Enter") start();
   });
 </script>
+
 
 
 </body>
