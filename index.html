@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEWS DETECTIVE</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #203A59;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white;
+  width: 85%;
+  max-width: 400px;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #203A59;
+  font-size: 30px;
+}
+
+p {
+  color: #667085;
+}
+
+input {
+  width: 85%;
+  padding: 14px;
+  font-size: 18px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  width: 95%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #203A59;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+#error {
+  color: #D93025;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>NEWS DETECTIVE</h1>
+
+<p>5학년 6반</p>
+<p>학급 번호를 입력하세요.</p>
+
+<input
+  type="text"
+  id="studentNumber"
+  placeholder="예: 07"
+  inputmode="numeric"
+  maxlength="2"
+>
+
+<button onclick="start()">START →</button>
+
+<p id="error"></p>
+
+</div>
+
+<script>
+function start() {
+
+  const number = document
+    .getElementById("studentNumber")
+    .value.trim();
+
+  let url = "";
+
+  if (/^(0[1-9]|10)$/.test(number)) {
+    url = "NEWS_A_URL";
+
+  } else if (/^(1[1-9]|20)$/.test(number)) {
+    url = "NEWS_B_URL";
+
+  } else if (/^(2[1-9]|30)$/.test(number)) {
+    url = "NEWS_C_URL";
+
+  } else {
+    document.getElementById("error").innerText =
+      "학급 번호를 입력해 주세요.";
+    return;
+  }
+
+  window.location.href = url;
+}
+
+document.getElementById("studentNumber")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") start();
+  });
+</script>
+
+</body>
+</html>
