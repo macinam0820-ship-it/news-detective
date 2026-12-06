@@ -1,63 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>NEWS DETECTIVE</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
+  background: #203b5c;
   font-family: Arial, sans-serif;
-  background: #203A59;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  padding: 24px 16px;
 }
 
 .container {
+  width: 100%;
+  max-width: 420px;
   background: white;
-  width: 85%;
-  max-width: 400px;
-  padding: 35px;
-  border-radius: 20px;
+  border-radius: 24px;
+  padding: 36px 28px;
   text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
 }
 
 h1 {
-  color: #203A59;
-  font-size: 30px;
+  font-size: 32px;
+  color: #203b5c;
+  margin: 0 0 12px;
+  letter-spacing: 1px;
 }
 
-p {
-  color: #667085;
+.subtitle {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.penguin {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  color: #334155;
+  margin-bottom: 9px;
 }
 
 input {
-  width: 85%;
-  padding: 14px;
-  font-size: 18px;
+  width: 100%;
+  padding: 16px;
+  font-size: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   text-align: center;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #315d7b;
 }
 
 button {
-  width: 95%;
-  padding: 14px;
-  margin-top: 15px;
-  background: #203A59;
+  width: 100%;
+  padding: 17px;
+  margin-top: 18px;
+  background: #203b5c;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 17px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-#error {
-  color: #D93025;
+button:active {
+  transform: scale(0.98);
+}
+
+#message {
+  color: #d14343;
   font-size: 14px;
+  margin-top: 14px;
+}
+
+.footer {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 25px;
 }
 </style>
 </head>
@@ -66,51 +109,77 @@ button {
 
 <div class="container">
 
-<h1>NEWS DETECTIVE</h1>
+  <div class="penguin">🐧</div>
 
-<p>5학년 6반</p>
-<p>학급 번호를 입력하세요.</p>
+  <h1>NEWS DETECTIVE</h1>
 
-<input
-  type="text"
-  id="studentNumber"
-  placeholder="예: 07"
-  inputmode="numeric"
-  maxlength="2"
->
+  <div class="subtitle">
+    01부터 21 중 자신의 번호를 입력하세요.
+  </div>
 
-<button onclick="start()">START →</button>
+  <form id="numberForm">
 
-<p id="error"></p>
+    <label for="number">학급 번호</label>
+
+    <input
+      type="number"
+      id="number"
+      placeholder="번호 입력"
+      min="1"
+      max="21"
+      required
+    >
+
+    <button type="submit">
+      START →
+    </button>
+
+  </form>
+
+  <div id="message"></div>
+
+  <div class="footer">
+    NEWS DETECTIVE · INFORMATION MISSION
+  </div>
 
 </div>
 
+<script>
+document.getElementById("numberForm")
+.addEventListener("submit", function(event) {
 
+  event.preventDefault();
 
-function goToSite() {
-  const number = Number(document.getElementById("number").value);
+  const number = Number(
+    document.getElementById("number").value
+  );
+
   let url = "";
 
   if (number >= 1 && number <= 7) {
+
     url = "https://sites.google.com/view/5-61-7/%ED%99%88";
-  } 
-  else if (number >= 8 && number <= 14) {
+
+  } else if (number >= 8 && number <= 14) {
+
     url = "https://sites.google.com/view/5-68-14/%ED%99%88";
-  } 
-  else if (number >= 15 && number <= 21) {
+
+  } else if (number >= 15 && number <= 21) {
+
     url = "https://sites.google.com/view/5-615-21/%ED%99%88";
-  } 
-  else {
-    document.getElementById("message").innerText =
-      "1~21 사이의 번호를 입력해 주세요!";
+
+  } else {
+
+    document.getElementById("message")
+    .innerText = "1~21 사이의 번호를 입력해 주세요!";
+
     return;
   }
 
   window.location.href = url;
-}
 
-
-
+});
+</script>
 
 </body>
 </html>
